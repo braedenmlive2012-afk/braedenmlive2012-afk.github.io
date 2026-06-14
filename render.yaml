@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: lorcana-academy
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    env:
+      - key: DATABASE_URL
+        value: postgres://postgres:password@localhost:5432/lorcana_academy

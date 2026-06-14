@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+Dockerfile
+docker-compose.yml
+.git
+**/node_modules
+**/dist
+**/build
+**/.DS_Store

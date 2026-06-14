@@ -1,0 +1,21 @@
+version: '3.9'
+services:
+  app:
+    build: .
+    ports:
+      - '4000:4000'
+    environment:
+      - DATABASE_URL=postgres://postgres:password@db:5432/lorcana_academy
+      - NODE_ENV=production
+    depends_on:
+      - db
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=lorcana_academy
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:
